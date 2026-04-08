@@ -1,0 +1,99 @@
+---
+title: "Summary statistics - solution"
+output: github_document
+editor_options: 
+  chunk_output_type: console
+---
+  
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Run the tutorial
+
+```{r, eval = FALSE}
+source("10_statistics.R")
+```
+
+2. For some summary statistics (SSB, catch, F, catch variability), we reported their median. However, there is some uncertainty around the median value and MSE results are often presented with the distribution of the values. Plot the distribution of the values, e.g. by plotting SSB, catch, F and catch variability with violin plots (`geom_violin()`) instead of bar plots.
+
+```{r, message=FALSE, warning=FALSE, dpi = 300}
+library(mse)
+library(tidyr)
+library(dplyr)
+
+res <- readRDS("cod4.rds")
+stk <- window(stock(res), start = 2019)
+stk_full <- window(stock(res), start = 2018)
+Blim <- 107000
+
+### function for calculating inter-annual catch variability
+iav <- function(catch) {
+  ### find years
+  yrs <- dimnames(catch)$year
+  yrs_ref <- yrs[-length(yrs)] ### reference catch years
+  yrs_comp <- yrs[-1] ### years with catch 
+  ### calculate absolute variation (ignore sign)
+  res <- abs(catch[, yrs_comp] / catch[, yrs_ref] - 1)
+  ### median over all values - not used here - use individual values
+  # res <- median(res)
+  return(res)
+}
+
+### extract statistics (without summarising)
+stats <- foreach(period = c("short", "medium", "long"), 
+                 .combine = bind_rows) %do% {
+  
+  yrs <- switch (period,
+    "short" = 2019:2023,
+    "medium" = 2024:2028,
+    "long" = 2029:2038
+  )
+  
+  qnts <- FLQuants(
+    ### catch
+    catch = catch(stk)[, ac(yrs)],
+    ### SSB
+    ssb = ssb(stk)[, ac(yrs)],
+    ### F
+    fbar = fbar(stk)[, ac(yrs)],
+    ### Catch variability - use stk_full and add year at beginning
+    iav = iav(catch(stk_full)[, ac(seq(from = min(yrs) - 1, to = max(yrs)))]),
+    ### Risk 1
+    risk1 = apply(ssb(stk)[, ac(yrs)] < Blim, 2, mean)
+  )
+  df <- as.data.frame(qnts)
+  df$period <- period
+  
+  return(df)
+}
+head(stats)
+
+### format data
+stats <- stats %>%
+  mutate(period = factor(period, levels = c("short", "medium", "long")),
+         qname = factor(qname, 
+                        levels = c("ssb", "catch", "fbar", "iav", "risk1"),
+                        labels = c("SSB (tonnes)",
+                                   "Catch (tonnes)",
+                                   "Mean F\n(ages 2-4)",
+                                   "Catch\nvariability",
+                                   "Blim risk")))
+
+### plot
+stats %>%
+  filter(!qname %in% "Blim risk") %>%
+  ggplot(aes(x = period, y = data, fill = period)) +
+  geom_violin(show.legend = FALSE) +
+  ### add boxplot inside violin plot to show median and quartiles
+  geom_boxplot(fill = "white", width = 0.1, outlier.size = 0) +
+  facet_wrap(~ qname, scales = "free_y", strip.position = "left", ncol = 2) +
+  scale_fill_brewer("Period", palette = "Set1") + 
+  ylim(c(0, NA)) +
+  labs(x = "Period") +
+  theme_bw() +
+  theme(strip.placement = "outside",
+        strip.background = element_blank(),
+        axis.title.y = element_blank())
+```
+

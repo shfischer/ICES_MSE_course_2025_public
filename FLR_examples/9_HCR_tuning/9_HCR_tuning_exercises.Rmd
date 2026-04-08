@@ -1,0 +1,15 @@
+---
+title: "Tune the HCR - exercises"
+output: github_document
+editor_options: 
+  chunk_output_type: console
+---
+  
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+1. Keep Ftrgt = 0.31 and test three Btrigger values: 75000 (half), 150000 (default) and 300000 (double).
+
+
+

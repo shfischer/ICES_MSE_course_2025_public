@@ -1,0 +1,16 @@
+---
+title: "A ~~wrong~~ simplified MSE - solution"
+output: github_document
+editor_options: 
+  chunk_output_type: console
+---
+  
+  ```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+1. Run the simplified MSE example from [`3_simplified_MSE.md`](3_simplified_MSE.md)
+
+```{r, eval = FALSE}
+source("3_simplified_MSE.R")
+```
+
