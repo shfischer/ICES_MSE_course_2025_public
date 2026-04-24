@@ -162,5 +162,5 @@ stk_fwd <- fwd(stk_stf, control = ctrl, sr = sr)
 plot(stk_fwd) + geom_vline(xintercept = 2017.5)
 
 #' 
-#' More examples are available from <https://flr-project.org/doc/Forecasting_on_the_Medium_Term_for_advice_using_FLasher.html>
+#' More examples are available from <https://flrproject.org/doc/Forecasting_on_the_Medium_Term_for_advice_using_FLasher.html>
 #' 

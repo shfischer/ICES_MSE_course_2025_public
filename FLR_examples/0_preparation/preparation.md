@@ -4,7 +4,7 @@ Preparation for MSE course
 ## Overview
 
 Most of the practical examples of MSE course will use R and FLR
-(Fisheries Library in R, <https://flr-project.org/>,
+(Fisheries Library in R, <https://flrproject.org/>,
 <https://github.com/flr/>). This document provides an overview of what
 is required to run the examples on your computer.
 
@@ -74,7 +74,7 @@ No prior knowledge of FLR is required for the course and FLR as a tool
 for MSE will be introduced during the course. If you are eager to start
 with FLR before the course, there are some (possibly outdated…)
 tutorials available from the official FLR website at
-<https://flr-project.org/#tutorials>.
+<https://flrproject.org/#tutorials>.
 
 ### R editor
 
@@ -261,7 +261,7 @@ can be installed with
 ``` r
 # FLCore installation example
 # install.packages(pkgs = "FLCore", 
-#                  repos = "http://flr-project.org/R")
+#                  repos = "http://flrproject.org/R")
 # Click on "Yes" if the query "Do you want to attempt to install these from 
 #   sources?" appears
 ```

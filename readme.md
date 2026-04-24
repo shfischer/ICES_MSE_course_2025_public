@@ -21,7 +21,7 @@ please follow the installation instructions in
 because there will be little time during the course.**
 
 The practical examples of the MSE course will use R and FLR (Fisheries
-Library in R, <https://flr-project.org/>, <https://github.com/flr/>).
+Library in R, <https://flrproject.org/>, <https://github.com/flr/>).
 
 ### Structure of the examples
 

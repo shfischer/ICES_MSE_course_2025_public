@@ -274,4 +274,4 @@ plot(stk_fwd) + geom_vline(xintercept = 2017.5)
 ![](2_FLR_projections_files/figure-gfm/unnamed-chunk-14-1.png)<!-- -->
 
 More examples are available from
-<https://flr-project.org/doc/Forecasting_on_the_Medium_Term_for_advice_using_FLasher.html>
+<https://flrproject.org/doc/Forecasting_on_the_Medium_Term_for_advice_using_FLasher.html>

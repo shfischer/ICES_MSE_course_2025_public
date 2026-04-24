@@ -17,7 +17,7 @@ The [`FLR_examples/`](FLR_examples/) directory contains the practical examples f
 
 The examples are in [`FLR_examples/`](FLR_examples/). The document [`FLR_examples/0_preparation/preparation.md`](FLR_examples/0_preparation/preparation.md) contains instructions on how to prepare the software required for the course. If you want to follow the practical examples of the course, please follow the installation instructions in [`FLR_examples/0_preparation/preparation.md`](FLR_examples/0_preparation/preparation.md). **Please follow these instructions BEFORE the first day of the course because there will be little time during the course.**
 
-The practical examples of the MSE course will use R and FLR (Fisheries Library in R, <https://flr-project.org/>, <https://github.com/flr/>).
+The practical examples of the MSE course will use R and FLR (Fisheries Library in R, <https://flrproject.org/>, <https://github.com/flr/>).
 
 ### Structure of the examples
 

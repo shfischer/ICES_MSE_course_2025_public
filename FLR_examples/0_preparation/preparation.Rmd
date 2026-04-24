@@ -11,7 +11,7 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ## Overview
 
-Most of the practical examples of MSE course will use R and FLR (Fisheries Library in R, <https://flr-project.org/>, <https://github.com/flr/>). This document provides an overview of what is required to run the examples on your computer.
+Most of the practical examples of MSE course will use R and FLR (Fisheries Library in R, <https://flrproject.org/>, <https://github.com/flr/>). This document provides an overview of what is required to run the examples on your computer.
 
 Please follow these instructions and install or update the software on your computer. If you experience problems, please contact me (<email redacted>) or create an [issue](../../../../issues/new) in this GitHub repository .
 
@@ -39,7 +39,7 @@ Some (basic) R knowledge is required to follow the practicals. If you have never
 
 -   "R Cookbook" by James Long & Paul Teetor - <https://rc2e.com/>
 
-No prior knowledge of FLR is required for the course and FLR as a tool for MSE will be introduced during the course. If you are eager to start with FLR before the course, there are some (possibly outdated...) tutorials available from the official FLR website at <https://flr-project.org/#tutorials>.
+No prior knowledge of FLR is required for the course and FLR as a tool for MSE will be introduced during the course. If you are eager to start with FLR before the course, there are some (possibly outdated...) tutorials available from the official FLR website at <https://flrproject.org/#tutorials>.
 
 ### R editor
 
@@ -170,7 +170,7 @@ Usually, it is advisable to install the latest release versions, which can be in
 ```{r, eval = FALSE}
 # FLCore installation example
 # install.packages(pkgs = "FLCore", 
-#                  repos = "http://flr-project.org/R")
+#                  repos = "http://flrproject.org/R")
 # Click on "Yes" if the query "Do you want to attempt to install these from 
 #   sources?" appears
 ```
